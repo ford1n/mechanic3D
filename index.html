@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <title>Механика изнутри. Сканер</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <div class = "app-container">
+            <header class = "app-header">
+                <h1>МЕХАНИКА ИЗНУТРИ</h1>
+                <p>Наведите камеру на бытовой механизм</p>
+            </header>
+            <!-- здесь окно камеры -->
+            <main class = "scanner-section">
+                <div class = "camera-window">
+                    <video id="webcam" autoplay playsinline></video>
+                </div>
+                <button class=" action-btn"  id="scan-btn">
+                    Сканировать объект
+                </button>
+            </main>
+            <footer class = "app-footer">
+                <p>Не распознается прибор?
+                    <a href = "catalog.html" class = "inlike-link">Искать в каталоге</a>    
+                </p>   
+            </footer>
+        </div>
+        <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+        <script src="camera.js"></script>
+    </body>
+</html>

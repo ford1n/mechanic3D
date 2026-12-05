@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang = "ru">
+<head>
+<meta charset = "UTF-8">
+<meta name = "viewport" content="width=device-width", initial-scale="1.0">
+<title>Механика изнутри. Каталог</title> 
+<link rel = "stylesheet" href = "style.css">
+<!-- позже добавление js -->
+ <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+</head>
+<body>
+<div class = "app-container">
+    <header class = "app-header">
+        <a href = "index.html" class = "black-link">←Назад к сканеру</a> 
+        <h2>Интерактивный веб 3D атлас</h2>
+    </header>
+    <div class=" catalog-layout">
+        <aside class="sidebar">
+            <h3>Классы механизмов</h3>
+            <!-- js 'active'-->
+             <button class="menu-item active" id="btn-faucet">Вентильная сантехника (Двухвентильный кран
+                Однорычажный кран)</button>
+             <button class="menu-item" id="btn-flush">Запорная гидравлика (Слив бачка)</button>
+             <button class="menu-item" id="btn-handle">Фурнитура и замки (Дверная ручка)</button>
+        </aside>   
+        <!-- зона 3D -->
+        <main class="viewer-content">
+            <div class="sub-tabs" id ="faucet-subtabs">
+                <button class="sub-btn active" id="sub-two-value">Двухвентильный кран</button>
+                <button class="sub-btn" id="sub-single-lever">Однорычажный кран</button>
+            </div>
+            <div class="card 3d-card">
+                <model-viewer
+                    id = "viewer-3D"
+                    src="faucet.glb"
+                    alt="3D модель механизма"
+                    camera-controls
+                    auto-rotate
+                    shadow-intensity="1">
+                </model-viewer>
+            </div>
+            <div class="card info-card">
+                <!-- js переделка h3 и li -->
+                 <h3 id = "faults-title">Типовые неисправности класса: Двухвентильный кран</h3>
+                 <ul id = "faults-list">
+                    <li><strong>Протечка из носика (излива) при закрытых вентилях:</strong> износ резиновой прокладки или керамических пластин внутри кран-буксы</li>
+                    <li><strong>Течь воды из-под самого вентиля (барашка):</strong>  износ сальникового уплотнителя на штоке вентиля</li>
+                    <li><strong>Слабый напор воды или разбрызгивание струи:</strong> засорение сетчатого фильтра (аэратора) на кончике излива известковым налетом</li>
+                 </ul>
+            </div>
+       </main>
+    </div>
+</div>
+<script src="catalog.js"></script>
+</body>
+</html>

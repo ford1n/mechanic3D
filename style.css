@@ -1,0 +1,157 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: rgb(241, 241, 241);
+}
+.app-container {
+    text-align: center;
+}
+.app-header {
+    width: auto;
+    font-size: 27px;
+}
+
+.app-header h1 {
+    color: #ca8a04;
+}
+.camera-window {
+    width: 100%;
+    overflow: hidden;
+    max-width: 500px;
+    aspect-ratio: 4/3;
+    color: #854d0e;
+    margin: 20px auto;
+    border: 2px dashed #eab308;
+    border-radius: 20px;
+    background-color: lightyellow;
+}
+#webcam {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1);
+}
+.action-btn {
+    background-color: #facc15;
+    color: #18181b;
+    padding: 15px 30px;
+    font-size: 17px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+}
+.action-btn:hover {
+    background-color: #eab308;
+}
+.app-footer {
+    margin-top: 30px;
+    color: #52525b;
+}
+.inlike-link {
+    text-decoration: none;
+    font-weight: bold;
+    color: #ca8a04;
+}
+.black-link {
+    position: absolute;
+    left: 0;
+    top: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    color: #ca8a04;
+}
+.catalog-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 30px;
+    max-width: 1500px;
+    margin: 0 auto;
+    align-items: start;
+    text-align: left;
+}
+.sidebar {
+    background-color: lightyellow;
+    padding: 20px;
+    border-radius: 24px;
+    border: 2px solid #eab308
+}
+.sidebar h3 {
+    margin-bottom: 15px;
+    color: #854d0e;
+}
+.app-header {
+    position: relative;
+    max-width: 1500px;
+    margin: 0 auto 30px auto;
+}
+.menu-item {
+    font-size: 16px;
+    width: 100%;
+    padding: 16px;
+    margin-bottom: 10px;
+    background: white;
+    border: 1px solid #eab308;
+    border-radius: 10px;
+    text-align: left;
+    cursor: pointer;
+}
+.menu-item.active {
+    background-color: #facc15;
+    font-weight: bold;
+}
+.card {
+    background-color: #ffffff;
+    border: 2px solid #d4d4d8;
+    padding: 15px;
+    margin-bottom: 25px;
+}
+model-viewer {
+    display: block;
+    width: 100%;
+    height: 500px;  
+}
+.info-card {
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+.info-card h3 {
+    margin-bottom: 12px;
+    color: #18181b;
+    font-size: 22px;
+}
+.info-card u1 {
+    padding-left: 20px;
+    color: #3f3f46;
+}
+.info-card li {
+    margin-bottom: 8px;
+    font-size: 18px;
+    line-height: 1.5;
+}   
+@media (max-width: 768px) {
+    .catalog-layout {
+        grid-template-columns: 1fr;
+    }
+    .black-link {
+        position: static;
+        display: block;
+        margin-bottom: 10px;
+    }
+}
+.sub-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+.sub-btn {
+    padding: 8px 16px;
+    border: 1px solid #eab308;
+    background-color: #ffffff;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+.sub-btn.active {
+    background-color: #facc15;
+    font-weight: bold;
+}
