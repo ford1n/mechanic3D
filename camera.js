@@ -3,13 +3,10 @@ const videoElement = document.querySelector("#webcam");
 const scanBtn = document.querySelector("#scan-btn");
 let model;
 async function startApp() {
-    let stream;
-    try {
-        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+    const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+    const facing = stream.getVideoTracks()[0].getSettings().facingMode;
+    if (facing !== "environment") {
         videoElement.style.transform = "scaleX(-1)";
-    } catch (error) {
-        stream = await navigator.mediaDevices.getUserMedia({ video: true });
-        videoElement.style.transform = "scaleX(1)";
     }
     videoElement.srcObject = stream;
     model = await tmImage.load(URL + "model.json", URL + "metadata.json");
