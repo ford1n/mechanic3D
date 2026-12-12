@@ -1,9 +1,14 @@
-const URL = "https://teachablemachine.withgoogle.com/models/PkEadgTxP/";
+const URL = "https://teachablemachine.withgoogle.com/models/p_bLGr5Kb/";
 const videoElement = document.querySelector("#webcam");
 const scanBtn = document.querySelector("#scan-btn");
 let model;
 async function startApp() {
-    const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+    let stream;
+    try {
+        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+    } catch (error) {
+        stream = await navigator.mediaDevices.getUserMedia({ video: true });
+    }
     videoElement.srcObject = stream;
     model = await tmImage.load(URL + "model.json", URL + "metadata.json");
     console.log("Нейросеть успешно загружена!");
