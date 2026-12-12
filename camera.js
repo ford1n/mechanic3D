@@ -4,8 +4,7 @@ const scanBtn = document.querySelector("#scan-btn");
 let model;
 async function startApp() {
     const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
-    const facing = stream.getVideoTracks()[0].getSettings().facingMode;
-    if (facing !== "environment") {
+    if (window.innerWidth > 768) {
         videoElement.style.transform = "scaleX(-1)";
     }
     videoElement.srcObject = stream;
