@@ -6,8 +6,10 @@ async function startApp() {
     let stream;
     try {
         stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+        videoElement.style.transform = "scaleX(-1)";
     } catch (error) {
         stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        videoElement.style.transform = "scaleX(1)";
     }
     videoElement.srcObject = stream;
     model = await tmImage.load(URL + "model.json", URL + "metadata.json");
